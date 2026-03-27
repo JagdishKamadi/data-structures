@@ -1,3 +1,6 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
 public class BuildTreeDemo {
     public static void main(String[] args) {
         int[] preOrder = {1, 2, -1, -1, 3, 4, -1, -1, 5, -1, -1};
@@ -14,6 +17,10 @@ public class BuildTreeDemo {
 
         System.out.println("PostOrder traversal");
         postOrderTraversal(root);
+        System.out.println();
+
+        System.out.println("LevelOrder traversal");
+        levelOrderTraversal(root);
         System.out.println();
     }
 
@@ -53,5 +60,23 @@ public class BuildTreeDemo {
         postOrderTraversal(root.left);
         postOrderTraversal(root.right);
         System.out.print(root.getData() + " ");
+    }
+
+    private static void levelOrderTraversal(Node root) {
+        Queue<Node> nodeQueue = new LinkedList<>();
+        if (root != null) {
+            nodeQueue.add(root);
+        }
+
+        while (!nodeQueue.isEmpty()) {
+            Node current = nodeQueue.poll();
+            System.out.print(current.getData() + " ");
+            if (current.left != null) {
+                nodeQueue.add(current.left);
+            }
+            if (current.right != null) {
+                nodeQueue.add(current.right);
+            }
+        }
     }
 }
